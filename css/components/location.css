@@ -1,0 +1,139 @@
+/* ==========================================================================
+   LOCATION SECTION - 100% WHITE JUSTIFIED TEXT & ULTRA EXPANDED MAP IMAGE
+   ========================================================================== */
+
+.location-section {
+    position: relative;
+    z-index: 25;
+    padding: clamp(40px, 6vw, 80px) 4%;
+    width: 100%;
+    max-width: 1650px;
+    margin: 0 auto;
+}
+
+.location-card {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+.location-info {
+    text-align: justify;
+}
+
+.location-info h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.location-tagline {
+    color: #ffffff;
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    font-weight: 500;
+    margin-bottom: 28px;
+    text-align: justify;
+}
+
+.location-details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.location-detail-item {
+    background: none;
+    padding: 0;
+    border: none;
+    text-align: justify;
+}
+
+.detail-label {
+    display: block;
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    text-align: justify;
+}
+
+.detail-value {
+    color: #ffffff;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    font-weight: 500;
+    word-break: break-word;
+    text-align: justify;
+}
+
+/* Contenedor de la imagen clicable de Ubicación (Ultra Expandido) */
+.map-container {
+    width: 100%;
+    height: clamp(450px, 65vh, 720px);
+    border-radius: 24px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.map-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-image-link:hover .map-image {
+    transform: scale(1.03);
+}
+
+@media (max-width: 992px) {
+    .location-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .map-container {
+        height: clamp(340px, 50vh, 480px);
+    }
+}
+
+@media (max-width: 480px) {
+    .location-section {
+        padding: 30px 2%;
+    }
+
+    .location-details-grid {
+        gap: 16px;
+    }
+
+    .map-container {
+        height: 280px;
+        border-radius: 16px;
+    }
+
+    .map-image {
+        border-radius: 16px;
+    }
+}

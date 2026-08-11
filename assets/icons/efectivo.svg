@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 24" width="95" height="24" fill="none">
+  <!-- Banknote Icon in Green -->
+  <g fill="none" stroke="#2ECC71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="22" height="16" rx="2.5" ry="2.5"/>
+    <circle cx="13" cy="12" r="3.5"/>
+    <path d="M6 12h.01M20 12h.01"/>
+  </g>
+  <!-- Text "Efectivo" in Green -->
+  <text x="31" y="16.5" fill="#2ECC71" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">Efectivo</text>
+</svg>

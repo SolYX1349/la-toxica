@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 24" width="38" height="24" fill="none">
+  <!-- Red Circle -->
+  <circle cx="13" cy="12" r="9" fill="#EB001B"/>
+  <!-- Yellow Circle -->
+  <circle cx="25" cy="12" r="9" fill="#F79E1B" fill-opacity="0.9"/>
+  <!-- Orange Intersection -->
+  <path d="M19 5.7A8.96 8.96 0 0 0 15.7 12c0 2.5 1 4.7 2.7 6.3a8.96 8.96 0 0 0 6.3-6.3A8.96 8.96 0 0 0 19 5.7z" fill="#FF5F00"/>
+</svg>

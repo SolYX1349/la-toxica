@@ -1,0 +1,310 @@
+{
+  "menuData": [
+    {
+      "category": "chelas",
+      "categoryName": "CHELAS Y MICHELADAS",
+      "badgeColor": "chelas",
+      "hasSubcategories": true,
+      "subcategories": [
+        {
+          "subName": "BEBIDAS HELADAS",
+          "items": [
+            { "name": "AGUA MINERAL", "price": 40, "tag": "cold" },
+            { "name": "BOTELLA DE AGUA", "price": 40, "tag": "cold" },
+            { "name": "REFRESCO", "price": 40, "tag": "cold" },
+            { "name": "REFRESCO (MEZCLADOR)", "price": 40, "tag": "cold" },
+            { "name": "REFRESCO FAMILIAR", "price": 80, "tag": "cold" },
+            { "name": "CERVEZA CORONA 355 ML", "price": 45, "tag": "cold" },
+            { "name": "CERVEZA VICTORIA 355 ML", "price": 45, "tag": "cold" }
+          ]
+        },
+        {
+          "subName": "MICHELADAS PREPARADAS",
+          "items": [
+            { "name": "MICHELADA CLÁSICA", "price": 90, "description": "Limon y sal", "tag": "cold" },
+            { "name": "VENENOSA", "price": 100, "description": "Salsas (maggi, inglesa, valentina), Tajin, Clamato, Limon y sal", "tag": "spicy" },
+            { "name": "CHELABOOS", "price": 100, "description": "volt, limon y sal", "tag": "cold" },
+            { "name": "MICHELADA DE MANGO", "price": 100, "description": "Limon, sal y sirope de mango", "tag": "citrus" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "tequila",
+      "categoryName": "TEQUILA",
+      "badgeColor": "tequila",
+      "items": [
+        { "name": "CANTARITO", "price": 100, "description": "Naranja, toronja, limón, sal, Tajín y Squirt", "tag": "citrus" },
+        { "name": "PALOMA TRADICIONAL", "price": 100, "description": "Limon, sal y squirt", "tag": "citrus" },
+        { "name": "PALOMA SANDÍA", "price": 120, "description": "Arizona (sandia), limon, sal y squirt", "tag": "citrus" },
+        { "name": "PALOMA MANGO", "price": 120, "description": "Arizona (mango), limon, sal y squirt", "tag": "citrus" },
+        { "name": "CHARRO NEGRO", "price": 100, "description": "Coca cola y limon", "tag": "cold" },
+        { "name": "TEQUILA SUNRISE", "price": 100, "description": "Jugo de naranja y granadina", "tag": "citrus" }
+      ]
+    },
+    {
+      "category": "vodka",
+      "categoryName": "VODKA",
+      "badgeColor": "vodka",
+      "items": [
+        { "name": "AZULITO", "price": 100, "description": "Bebida energizante, Sprite, agua mineral y sirope de mora azul", "tag": "cold" },
+        { "name": "ROJITO", "price": 100, "description": "Sprite, agua mineral, sirope de frutos rojos", "tag": "citrus" },
+        { "name": "TINTO DE VERANO", "price": 120, "description": "Caribe tinto, limón, sal y Sprite", "tag": "cold" },
+        { "name": "ULTRAVIOLETA", "price": 100, "description": "Bebida energizante, Sprite y jugo de arándano", "tag": "cold" },
+        { "name": "TROPICAL", "price": 100, "description": "Bebida energizante, Arizona (ponche de frutas) y Sprite", "tag": "citrus" }
+      ]
+    },
+    {
+      "category": "mojitos",
+      "categoryName": "MOJITOS",
+      "badgeColor": "mojitos",
+      "items": [
+        { "name": "TRADICIONAL", "price": 120, "description": "Limon, hierbabuena, sirope natural, Sprite y agua mineral", "tag": "mint" },
+        { "name": "FRUTOS ROJOS", "price": 120, "description": "Limon, hierbabuena, sirope de frutos rojos, Sprite y agua mineral", "tag": "mint" },
+        { "name": "MANGO", "price": 120, "description": "Jugo de mango, sirope de mango, hierbabuena, Sprite y agua mineral", "tag": "mint" }
+      ]
+    },
+    {
+      "category": "cocteleria",
+      "categoryName": "COCTELERÍA",
+      "badgeColor": "cocteleria",
+      "items": [
+        { "name": "PIÑA COLADA", "price": 120, "description": "Leche condensada, leche evaporada, calahua, jugo de piña y ron", "tag": "sweet" },
+        { "name": "BLUE HAWAIIAN", "price": 120, "description": "Jugo de piña, calaria, blue curacao y malibú", "tag": "cold" },
+        { "name": "MALIBU SUNRISE", "price": 120, "description": "Jugo de piña, jugo de arandano y malibú", "tag": "citrus" },
+        { "name": "BLUE GIN", "price": 120, "description": "Blue curacao, agua mineral y ginebra", "tag": "cold" },
+        { "name": "TOM COLLINS", "price": 120, "description": "Limon, sirope natural, agua mineral y ginebra", "tag": "citrus" },
+        { "name": "MEDIAS DE SEDA", "price": 120, "description": "Leche evaporada, granadina y ron", "tag": "sweet" },
+        { "name": "JOHN COLLINS", "price": 120, "description": "Limon, jarabe natural, agua mineral y whisky", "tag": "cold" }
+      ]
+    },
+    {
+      "category": "sin-alcohol",
+      "categoryName": "SIN ALCOHOL",
+      "badgeColor": "sin-alcohol",
+      "items": [
+        { "name": "LIMONADA", "price": 50, "description": "Limon, azucar y agua mineral", "tag": "citrus" },
+        { "name": "PIÑA COLADA", "price": 80, "description": "Leche condensada, leche evaporada, calahua y jugo de piña", "tag": "sweet" }
+      ]
+    },
+    {
+      "category": "snacks",
+      "categoryName": "COMIDA",
+      "badgeColor": "snacks",
+      "items": [
+        { "name": "ALITAS PICOSITAS (INDIVIDUAL)", "price": 80, "description": "Orden individual de 6 alitas y papas a la francesa", "tag": "spicy" },
+        { "name": "ALITAS PICOSITAS (COMPARTIR)", "price": 200, "description": "Orden para compartir con francesa y vegetales", "tag": "spicy" },
+        { "name": "ALITAS BBQ (INDIVIDUAL)", "price": 80, "description": "Orden individual de 6 alitas y papas a la francesa", "tag": "hot" },
+        { "name": "ALITAS BBQ (COMPARTIR)", "price": 200, "description": "Orden para compartir con francesa y vegetales", "tag": "hot" },
+        { "name": "HOT-DOG", "price": 60, "description": "Acompañado de papas a la francesa", "tag": "hot" },
+        { "name": "HAMBURGUESA", "price": 80, "description": "Sencilla acompañada de papas a la francesa", "tag": "hot" },
+        { "name": "NACHOS CON QUESO", "price": 80, "description": "Con queso y chiles jalapeños", "tag": "spicy" },
+        { "name": "PAPAS A LA FRANCESA", "price": 50, "tag": "hot" }
+      ]
+    }
+  ],
+  "bottlesData": [
+    {
+      "category": "vodka",
+      "categoryName": "VODKA",
+      "badgeColor": "vodka",
+      "brands": [
+        {
+          "brandName": "ABSOLUT",
+          "variants": [
+            { "name": "AZUL", "copaPrice": 100, "botellaPrice": 1050 },
+            { "name": "SANDIA", "copaPrice": 110, "botellaPrice": 1150 }
+          ]
+        },
+        {
+          "brandName": "SMIRNOFF",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 80, "botellaPrice": 800 },
+            { "name": "TAMARINDO", "copaPrice": 90, "botellaPrice": 900 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "ron",
+      "categoryName": "RON",
+      "badgeColor": "ron",
+      "brands": [
+        {
+          "brandName": "CAPITAN MORGAN",
+          "variants": [
+            { "name": "AÑEJO", "copaPrice": 75, "botellaPrice": 750 },
+            { "name": "BLANCO", "copaPrice": 85, "botellaPrice": 850 }
+          ]
+        },
+        {
+          "brandName": "BACARDI",
+          "variants": [
+            { "name": "AÑEJO", "copaPrice": 90, "botellaPrice": 900 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "brandi",
+      "categoryName": "BRANDI",
+      "badgeColor": "brandi",
+      "brands": [
+        {
+          "brandName": "TORRES",
+          "variants": [
+            { "name": "10", "copaPrice": 110, "botellaPrice": 1100 },
+            { "name": "15", "copaPrice": 190, "botellaPrice": 1900 }
+          ]
+        },
+        {
+          "brandName": "PRESIDENTE",
+          "variants": [
+            { "name": "", "copaPrice": 70, "botellaPrice": 700 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "whisky",
+      "categoryName": "WHISKY",
+      "badgeColor": "whisky",
+      "brands": [
+        {
+          "brandName": "JACK DANIELS",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 160, "botellaPrice": 1650 }
+          ]
+        },
+        {
+          "brandName": "RED LABEL",
+          "variants": [
+            { "name": "ETIQUETA ROJA", "copaPrice": 120, "botellaPrice": 1200 },
+            { "name": "ETIQUETA NEGRA", "copaPrice": 190, "botellaPrice": 1900 }
+          ]
+        },
+        {
+          "brandName": "CHIVAS REGAL",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 180, "botellaPrice": 1800 }
+          ]
+        },
+        {
+          "brandName": "BUCHANANS",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 190, "botellaPrice": 1900 }
+          ]
+        },
+        {
+          "brandName": "BALLANTINES",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 120, "botellaPrice": 1200 }
+          ]
+        },
+        {
+          "brandName": "JB",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 95, "botellaPrice": 950 }
+          ]
+        },
+        {
+          "brandName": "BLACK & WHITE",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 90, "botellaPrice": 900 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "tequila",
+      "categoryName": "TEQUILA",
+      "badgeColor": "tequila",
+      "brands": [
+        {
+          "brandName": "DON JULIO",
+          "variants": [
+            { "name": "SETENTA", "copaPrice": 220, "botellaPrice": 2200 }
+          ]
+        },
+        {
+          "brandName": "1800",
+          "variants": [
+            { "name": "REPOSADO", "copaPrice": 180, "botellaPrice": 1800 },
+            { "name": "CRISTALINO", "copaPrice": 190, "botellaPrice": 1900 }
+          ]
+        },
+        {
+          "brandName": "JOSE CUERVO",
+          "variants": [
+            { "name": "ESPECIAL", "copaPrice": 75, "botellaPrice": 750 }
+          ]
+        },
+        {
+          "brandName": "TRADICIONAL",
+          "variants": [
+            { "name": "REPOSADO", "copaPrice": 120, "botellaPrice": 1200 },
+            { "name": "CRISTALINO", "copaPrice": 180, "botellaPrice": 1800 }
+          ]
+        },
+        {
+          "brandName": "AZUL",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 85, "botellaPrice": 850 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "vino",
+      "categoryName": "VINO",
+      "badgeColor": "vino",
+      "brands": [
+        {
+          "brandName": "CASILLERO DEL DIABLO",
+          "variants": [
+            { "name": "BLANCO", "copaPrice": 150, "botellaPrice": 750 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "ginebra",
+      "categoryName": "GINEBRA",
+      "badgeColor": "ginebra",
+      "brands": [
+        {
+          "brandName": "BOMBAY",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 180, "botellaPrice": 1800 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "mezcal",
+      "categoryName": "MEZCAL",
+      "badgeColor": "mezcal",
+      "brands": [
+        {
+          "brandName": "400 CONEJOS",
+          "variants": [
+            { "name": "AZUL", "copaPrice": 160, "botellaPrice": 1650 }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "cognac",
+      "categoryName": "COGNAC",
+      "badgeColor": "cognac",
+      "brands": [
+        {
+          "brandName": "MARTELL",
+          "variants": [
+            { "name": "NATURAL", "copaPrice": 180, "botellaPrice": 1800 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+/* ==========================================================================
+   EVENTOS & COCTELERÍA - DUAL INFINITE TICKER (60 FPS FLUIDO & VELOCIDAD RELAJADA)
+   ========================================================================== */
+
+.events-section {
+    position: relative;
+    padding: clamp(30px, 3.5vw, 50px) 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.events-section .section-title {
+    color: #ffffff;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.events-section .section-subtitle {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    max-width: 600px;
+    margin: 0 auto 24px;
+    line-height: 1.5;
+}
+
+.dual-infinite-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+.strip-block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+/* Indicador Centrado y Elegante para cada Barra */
+.infinite-strip-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #38bdf8;
+}
+
+.infinite-strip-label::before,
+.infinite-strip-label::after {
+    content: '';
+    width: 60px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5));
+    border-radius: 2px;
+}
+
+.infinite-strip-label::after {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.5), transparent);
+}
+
+.label-right {
+    color: #fb923c;
+}
+
+.label-right::before {
+    background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.5));
+}
+
+.label-right::after {
+    background: linear-gradient(90deg, rgba(251, 146, 60, 0.5), transparent);
+}
+
+/* Contenedor principal de tira continua con soporte de Scroll & Drag táctil */
+.infinite-strip-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    padding: 6px 0;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 4%, rgba(0, 0, 0, 1) 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 4%, rgba(0, 0, 0, 1) 96%, transparent 100%);
+}
+
+.infinite-strip-container::-webkit-scrollbar {
+    display: none;
+    height: 0;
+    width: 0;
+}
+
+.infinite-strip-container:active {
+    cursor: grabbing;
+}
+
+/* Track de movimiento continuo 100% CSS (Acelerado por GPU - Sin Lag) */
+.infinite-strip-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    will-change: transform;
+}
+
+.direction-left {
+    animation: infiniteScrollLeft 75s linear infinite;
+}
+
+.direction-right {
+    animation: infiniteScrollRight 75s linear infinite;
+}
+
+.infinite-strip-container:hover .infinite-strip-track {
+    animation-play-state: paused;
+}
+
+@keyframes infiniteScrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes infiniteScrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Tarjeta interactiva con navegación directa */
+.promo-card {
+    width: clamp(260px, 28vw, 330px);
+    height: 310px;
+    min-height: 310px;
+    max-height: 310px;
+    flex-shrink: 0;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.promo-card:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25) !important;
+}
+
+.direction-right .promo-card {
+    cursor: grab;
+}
+
+.direction-right .promo-card:hover {
+    transform: none !important;
+    box-shadow: 0 0 15px rgba(251, 146, 60, 0.2) !important;
+    border-color: rgba(251, 146, 60, 0.4);
+}
+
+/* Contenedor e imagen con alto idéntico y estandarizado */
+.promo-image-box {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
+    max-height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.promo-image-box img {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+    transform: none !important;
+    transition: none;
+}
+
+.promo-card:hover .promo-image-box img {
+    transform: none !important;
+}
+
+.promo-badge {
+    display: none !important;
+}
+
+/* Contenido de la tarjeta */
+.promo-content {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.promo-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.promo-desc {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+    margin-bottom: 0;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.promo-meta {
+    display: none !important;
+}
+
+/* ==========================================================================
+   SISTEMA DE MODAL (DETALLES FOTOS & PROMOS)
+   ========================================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 10, 0.88);
+    backdrop-filter: blur(14px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-window {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #38bdf8;
+    border-radius: 24px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.3);
+    position: relative;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-backdrop.active .modal-window {
+    transform: scale(1) translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+    background: #f43f5e;
+    border-color: #f43f5e;
+    transform: rotate(90deg);
+}
+
+.modal-hero-img {
+    width: 100%;
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+}
+
+.modal-body-content {
+    padding: 24px;
+}
+
+.modal-category-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.modal-main-title {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.modal-full-desc {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+.modal-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-block label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.detail-block span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 13px;
+    border-radius: 26px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: var(--transition-fast);
+    box-shadow: 0 4px 18px rgba(56, 189, 248, 0.3);
+}
+
+.modal-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(56, 189, 248, 0.45);
+}
+
+@media (max-width: 640px) {
+    .events-section {
+        padding: 25px 0;
+    }
+    
+    .dual-infinite-wrapper {
+        gap: 14px;
+    }
+    
+    .promo-card {
+        width: 250px;
+    }
+    
+    .promo-image-box {
+        height: 125px;
+    }
+}
