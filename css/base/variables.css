@@ -1,43 +1,37 @@
 :root {
-    /* Color Palette Principal */
     --bg-dark: #05030a;
     --bg-dark-secondary: #0a0414;
     --bg-card: rgba(20, 8, 30, 0.65);
-    
-    /* Paleta Neón Exclusiva */
-    --color-pink-neon: #f2055c;       /* Hot Pink Neón */
-    --color-magenta-neon: #f205cb;    /* Magenta Vibrante */
-    --color-magenta-deep: #a6038b;   /* Púrpura Magenta Rich */
-    --color-plum-dark: #59024b;      /* Ciruela Oscuro */
-    --color-electric-rose: #ff005f;   /* Rosa Eléctrico */
-    --color-purple-deep: #55038c;     /* Violeta Eléctrico */
-    --color-blue-soft: #6089f0;       /* Azul Ciber Suave */
 
-    /* Cyan & Naranja Accents */
+    --color-pink-neon: #f2055c;
+    --color-magenta-neon: #f205cb;
+    --color-magenta-deep: #a6038b;
+    --color-plum-dark: #59024b;
+    --color-electric-rose: #ff005f;
+    --color-purple-deep: #55038c;
+    --color-blue-soft: #6089f0;
+
     --color-cyan: #00f0ff;
     --color-cyan-glow: rgba(0, 240, 255, 0.4);
     --color-cyan-subtle: rgba(0, 240, 255, 0.12);
-    
+
     --color-orange: #ff6600;
     --color-orange-glow: rgba(255, 102, 0, 0.4);
     --color-orange-subtle: rgba(255, 102, 0, 0.15);
 
-    /* Glows & Subtles de la Nueva Paleta */
     --color-pink-glow: rgba(242, 5, 92, 0.45);
     --color-pink-subtle: rgba(242, 5, 92, 0.15);
-    
+
     --color-magenta-glow: rgba(242, 5, 203, 0.45);
     --color-magenta-subtle: rgba(242, 5, 203, 0.15);
-    
+
     --color-purple-glow: rgba(85, 3, 140, 0.5);
     --color-purple-subtle: rgba(85, 3, 140, 0.2);
 
-    /* Text Colors */
     --text-light: #f8fafc;
     --text-muted: #cbd5e1;
     --text-dim: #94a3b8;
 
-    /* Drink Thirst & Cold Palette ("Que te dé sed") */
     --drink-chelas-amber: #f59e0b;
     --drink-chelas-glow: rgba(245, 158, 11, 0.35);
     --drink-chelas-bg: rgba(35, 20, 5, 0.7);
@@ -63,14 +57,12 @@
     --drink-sin-glow: rgba(250, 204, 21, 0.35);
     --drink-sin-bg: rgba(25, 30, 10, 0.7);
 
-    /* Food & Snacks Hot & Appetizing Palette */
     --food-spicy-red: #ff334b;
     --food-fiery-orange: #ff5722;
     --food-golden-crisp: #ffc107;
     --food-snacks-glow: rgba(255, 87, 34, 0.4);
     --food-snacks-bg: rgba(38, 10, 12, 0.75);
 
-    /* Liquid Glass Effects */
     --glass-bg: rgba(25, 10, 38, 0.5);
     --glass-border: rgba(242, 5, 203, 0.3);
     --glass-border-pink: rgba(255, 0, 95, 0.35);
@@ -78,11 +70,9 @@
     --glass-blur: blur(18px);
     --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
 
-    /* Typography */
     --font-heading: 'Outfit', 'Montserrat', sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
 
-    /* Transitions */
     --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }

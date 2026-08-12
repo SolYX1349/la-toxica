@@ -1,33 +1,18 @@
-/**
- * Módulo de Navegación Móvil Adaptativa (UX Avanzada)
- * Controla la apertura/cierre del menú móvil hamburguesa, eventos táctiles y teclado.
- */
-
-export function initNavigation() {
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const navLinks = document.getElementById('nav-links');
-
+export function closeMobileMenu(hamburgerBtn, navLinks) {
     if (!hamburgerBtn || !navLinks) return;
+    hamburgerBtn.classList.remove('is-active');
+    navLinks.classList.remove('is-active');
+    document.body.style.overflow = '';
+}
 
-    function toggleMenu() {
-        const isActive = hamburgerBtn.classList.toggle('is-active');
-        navLinks.classList.toggle('is-active');
-        document.body.style.overflow = isActive ? 'hidden' : '';
-    }
+export function toggleMobileMenu(hamburgerBtn, navLinks) {
+    if (!hamburgerBtn || !navLinks) return;
+    const isActive = hamburgerBtn.classList.toggle('is-active');
+    navLinks.classList.toggle('is-active');
+    document.body.style.overflow = isActive ? 'hidden' : '';
+}
 
-    function closeMenu() {
-        hamburgerBtn.classList.remove('is-active');
-        navLinks.classList.remove('is-active');
-        document.body.style.overflow = '';
-    }
-
-    // Toggle hamburguesa
-    hamburgerBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleMenu();
-    });
-
-    // Smooth scroll con desplazamiento exacto compensando la barra superior
+export function setupSmoothScroll(onNavigateCallback) {
     document.querySelectorAll('a[href*="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
@@ -47,11 +32,13 @@ export function initNavigation() {
 
                 if (isIndex && targetIsIndex) {
                     e.preventDefault();
-                    closeMenu();
+                    if (typeof onNavigateCallback === 'function') {
+                        onNavigateCallback();
+                    }
 
                     const navbar = document.querySelector('.navbar');
                     const headerHeight = navbar ? navbar.offsetHeight : 80;
-                    const offsetBuffer = 24; // Espacio de aire para centrar perfectamente
+                    const offsetBuffer = 24;
                     const targetY = targetElement.getBoundingClientRect().top + window.pageYOffset - (headerHeight + offsetBuffer);
 
                     window.scrollTo({
@@ -62,18 +49,32 @@ export function initNavigation() {
             }
         });
     });
+}
 
-    // Cerrar al hacer clic fuera del menú
+export function initNavigation(options = {}) {
+    const hamburgerBtn = options.hamburgerBtn || document.getElementById('hamburger-btn');
+    const navLinks = options.navLinks || document.getElementById('nav-links');
+
+    if (!hamburgerBtn || !navLinks) return;
+
+    hamburgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu(hamburgerBtn, navLinks);
+    });
+
+    setupSmoothScroll(() => {
+        closeMobileMenu(hamburgerBtn, navLinks);
+    });
+
     document.addEventListener('click', (e) => {
         if (navLinks.classList.contains('is-active') && !navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
-            closeMenu();
+            closeMobileMenu(hamburgerBtn, navLinks);
         }
     });
 
-    // Cerrar al presionar la tecla Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && navLinks.classList.contains('is-active')) {
-            closeMenu();
+            closeMobileMenu(hamburgerBtn, navLinks);
         }
     });
 }

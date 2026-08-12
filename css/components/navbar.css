@@ -8,8 +8,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 5%;
-
-    /* Liquid Glass styling */
     background: rgba(10, 4, 20, 0.85);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
@@ -70,7 +68,6 @@
     text-shadow: 0 0 12px var(--color-magenta-glow);
 }
 
-/* Contenedor de Acciones Móviles & Botón Directo Menú */
 .nav-mobile-actions {
     display: none;
     align-items: center;
@@ -114,7 +111,6 @@
     line-height: 1;
 }
 
-/* Botón Hamburguesa para Móviles */
 .hamburger-btn {
     display: none;
     flex-direction: column;
@@ -149,10 +145,6 @@
     transform: translateY(-8px) rotate(-45deg);
     background: var(--color-electric-rose);
 }
-
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS (TABLETS & SMARTPHONES)
-   ========================================================================== */
 
 @media (max-width: 992px) {
     .navbar {

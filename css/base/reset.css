@@ -13,6 +13,8 @@ html {
     font-family: var(--font-body);
     overflow-x: hidden;
     width: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: #18181c var(--bg-dark);
 }
 
 section, [id] {
@@ -50,25 +52,33 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Scrollbar Customization */
-html {
-    scrollbar-width: thin;
-    scrollbar-color: #18181c var(--bg-dark);
-}
-
 ::-webkit-scrollbar {
     width: 5px;
     height: 5px;
 }
+
 ::-webkit-scrollbar-track {
     background: var(--bg-dark);
 }
+
 ::-webkit-scrollbar-thumb {
     background: #141418;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 ::-webkit-scrollbar-thumb:hover {
-    background: #2a2a32;
+    background: #404048;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

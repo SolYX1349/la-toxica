@@ -17,7 +17,6 @@
     }
 }
 
-/* ESTRUCTURA DE SECCIONES CON TARJETAS DUO LADO A LADO Y SLIDER MÓVIL*/
 .category-duo-wrapper {
     width: 100%;
     box-sizing: border-box;
@@ -52,7 +51,6 @@
     margin-right: 0;
 }
 
-/* Distribución en 2 columnas organizadas para tarjetas simples de ancho completo en Desktop */
 @media (min-width: 900px) {
     .cards-slider-track.single-card .menu-subcats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -66,9 +64,6 @@
     }
 }
 
-/* ==========================================================================
-   DESLIZAMIENTO SWIPE HORIZONTAL EN VERSIÓN MÓVIL (DESLIZAR A LA IZQUIERDA / DERECHA)
-   ========================================================================== */
 @media (max-width: 899px) {
     .menu-section-container {
         max-width: 100%;
@@ -97,7 +92,6 @@
         height: 0;
     }
 
-    /* Las tarjetas conservan su tamaño 100% original en móvil sin achicarse */
     .cards-slider-track.duo-cards .card-slide {
         flex: 0 0 100%;
         min-width: 100%;
@@ -124,7 +118,6 @@
         position: relative;
     }
 
-    /* Flecha flotante limpia blanca pegada al borde exterior */
     .card-side-arrow {
         display: flex !important;
         position: absolute;
@@ -161,18 +154,14 @@
     }
 
     @keyframes arrowGlow {
-
-        0%,
-        100% {
+        0%, 100% {
             transform: translateY(-50%) scale(1);
         }
-
         50% {
             transform: translateY(-50%) scale(1.12);
         }
     }
 
-    /* Puntitos indicadores de tarjeta debajo en móvil */
     .card-pagination-dots {
         display: flex !important;
         justify-content: center;
@@ -213,9 +202,6 @@
     display: none;
 }
 
-/* ==========================================================================
-   BUSCADOR EN TIEMPO REAL LIQUID GLASS
-   ========================================================================== */
 .menu-search-wrapper {
     max-width: 520px;
     margin: 0 auto 16px;
@@ -247,9 +233,6 @@
     color: #94a3b8;
 }
 
-/* ==========================================================================
-   PESTAÑAS DE FILTRADO (ELEGANTES Y NO INVASIVAS)
-   ========================================================================== */
 .menu-tabs-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -306,7 +289,6 @@
     box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
 }
 
-/* Pestaña activa personalizada pero sutil por sección */
 .tab-btn[data-category="chelas"].active {
     background: #f59e0b;
     border-color: #f59e0b;
@@ -356,11 +338,6 @@
     box-shadow: 0 0 14px rgba(251, 146, 60, 0.35);
 }
 
-/* ==========================================================================
-   TARJETAS DE CATEGORÍA (MARCO NEÓN CON CORTE DE ENCABEZADO IDÉNTICO AL DISEÑO)
-   ========================================================================== */
-
-/* Definición por defecto de variables Neón */
 .menu-category-card {
     --neon-color: #f59e0b;
     --neon-glow: rgba(245, 158, 11, 0.6);
@@ -390,7 +367,6 @@
     display: none;
 }
 
-/* Themes de Color Neón Exclusivos por Categoría */
 .menu-category-card.theme-chelas {
     --neon-color: #ffd700;
     --neon-glow: rgba(255, 215, 0, 0.65);
@@ -475,9 +451,6 @@
     --neon-glow-bg: rgba(255, 119, 0, 0.12);
 }
 
-/* ==========================================================================
-   ENCABEZADO FLOTANTE SOBRE EL MARCO SUPERIOR (ESTILO IDENTICO AL DISEÑO DE LA COPA)
-   ========================================================================== */
 .category-header-banner {
     position: absolute;
     top: 0;
@@ -487,7 +460,6 @@
     align-items: center;
     gap: 10px;
     background: #080312;
-    /* Canvas solid dark background */
     padding: 4px 16px;
     z-index: 5;
     white-space: nowrap;
@@ -516,9 +488,6 @@
     line-height: 1;
 }
 
-/* ==========================================================================
-   SUBCATEGORÍAS & DIVISORES
-   ========================================================================== */
 .menu-subcats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -625,9 +594,6 @@
     border-color: rgba(251, 146, 60, 0.3);
 }
 
-/* ==========================================================================
-   LISTA DE ÍTEMS
-   ========================================================================== */
 .menu-list-container {
     display: flex;
     flex-direction: column;
@@ -735,9 +701,6 @@
     border: 1px dashed rgba(255, 255, 255, 0.15);
 }
 
-/* ==========================================================================
-   OPTIMIZACIÓN RESPONSIVA
-   ========================================================================== */
 @media (max-width: 640px) {
     .menu-section-container {
         padding: 0 2% 35px;
@@ -786,9 +749,6 @@
     }
 }
 
-/* ==========================================================================
-   BARRA INFINITA DE MÉTODOS DE PAGO (SIN FONDO, SOLO LOGOS)
-   ========================================================================== */
 .payment-marquee-container {
     width: 100%;
     overflow: hidden;
@@ -867,7 +827,6 @@
     transition: all var(--transition-fast);
 }
 
-/* Ajuste incrementado (+20% adicional) específico para los logos de Visa y Apple Pay */
 .payment-logo-item[title="Visa"] img,
 .payment-logo-item[title="Apple Pay"] img,
 .payment-logo-item img[alt="Visa"],
@@ -895,9 +854,6 @@
     }
 }
 
-/* ==========================================================================
-   RESALTADO TEMPORAL (1 SEGUNDO) DE BEBIDA SELECCIONADA
-   ========================================================================== */
 @keyframes drinkHighlight1s {
     0% {
         box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.9);
@@ -921,8 +877,6 @@
     }
 }
 
-
-
 .menu-item-row.highlight-item {
     animation: drinkHighlight1s 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     border-radius: 12px;
@@ -931,9 +885,6 @@
     margin: 4px 0;
 }
 
-/* ==========================================================================
-   SELECTOR DE VISTA PRINCIPAL (COCTELERÍA VS BOTELLAS & COPEO VIP)
-   ========================================================================== */
 .menu-view-selector-wrapper {
     display: flex;
     justify-content: center;
@@ -981,9 +932,6 @@
     box-shadow: 0 0 16px rgba(255, 119, 0, 0.4);
 }
 
-/* ==========================================================================
-   DISEÑO DE TARJETAS DE BOTELLAS & COPEO VIP (UNA SOLA COLUMNA Y ESPACIOS COMPACTOS)
-   ========================================================================== */
 .bottles-section-grid {
     display: flex;
     flex-direction: column;
@@ -1001,7 +949,6 @@
     margin-right: auto;
 }
 
-/* Encabezados de Columna COPA | BOTELLA */
 .bottle-col-headers {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 78px 90px;
@@ -1138,7 +1085,6 @@
     margin: 8px 0;
 }
 
-/* Estilos para el Bloque Unificado de Licores & Copeo Especial */
 .combined-bottle-sections {
     display: flex;
     flex-direction: column;
@@ -1291,9 +1237,6 @@
     }
 }
 
-/* ==========================================================================
-   BANNER DIVISOR DE SECCIÓN BOTELLERÍA VIP
-   ========================================================================== */
 .bottles-section-title-banner {
     display: flex;
     align-items: center;

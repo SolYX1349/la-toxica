@@ -1,31 +1,23 @@
-/**
- * Punto de entrada principal (App initialization)
- * La Tóxica
- */
-
-import { initCanvasAnimation } from './modules/canvas-animation.js';
-import { initHeroScroll } from './modules/hero-scroll.js';
+import { initCanvasAnimation } from './modules/canvasAnimation.js';
+import { initHeroScroll } from './modules/heroScroll.js';
 import { initNavigation } from './modules/navigation.js';
-import { initMenuFilter } from './modules/menu-filter.js';
-import { initIndexInteractions } from './modules/index-interactions.js';
+import { initMenuFilter } from './modules/menuFilter.js';
+import { initIndexInteractions } from './modules/indexInteractions.js';
+
+function safeInit(moduleName, initFn) {
+    try {
+        initFn();
+    } catch (error) {
+        console.error(`Error al inicializar el módulo ${moduleName}:`, error);
+    }
+}
 
 function initApp() {
-    // Inicializar navegación móvil
-    initNavigation();
-
-    // Inicializar animación de fondo Canvas (partículas y luces)
-    initCanvasAnimation();
-
-    // Inicializar efecto 3D Portal Scroll Zoom en el Hero
-    initHeroScroll();
-
-    // Inicializar Menú Digital Interactivo
-    initMenuFilter();
-
-    // Inicializar interacción de Galería, Promos & Modales
-    initIndexInteractions();
-
-    console.log('App La Tóxica cargada con éxito (Modo Responsivo Activo) 🍸📱');
+    safeInit('Navigation', initNavigation);
+    safeInit('CanvasAnimation', initCanvasAnimation);
+    safeInit('HeroScroll', initHeroScroll);
+    safeInit('MenuFilter', initMenuFilter);
+    safeInit('IndexInteractions', initIndexInteractions);
 }
 
 if (document.readyState === 'loading') {

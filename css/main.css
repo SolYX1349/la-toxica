@@ -1,16 +1,10 @@
-/* ==========================================================================
-   LA TÓXICA - MAIN STYLESHEET
-   ========================================================================== */
-
-/* Base & Design Tokens */
 @import './base/variables.css';
 @import './base/reset.css';
 
-/* Components */
 @import './components/navbar.css';
 @import './components/hero.css';
-@import './components/gallery-cocteleria.css';
-@import './components/events-ticker.css';
-@import './components/menu-card.css';
+@import './components/galleryCocteleria.css';
+@import './components/eventsTicker.css';
+@import './components/menuCard.css';
 @import './components/location.css';
 @import './components/footer.css';

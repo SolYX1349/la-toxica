@@ -1,7 +1,3 @@
-/* ==========================================================================
-   EVENTOS & COCTELERÍA - DUAL INFINITE TICKER (60 FPS FLUIDO & VELOCIDAD RELAJADA)
-   ========================================================================== */
-
 .events-section {
     position: relative;
     padding: clamp(30px, 3.5vw, 50px) 0;
@@ -40,7 +36,6 @@
     width: 100%;
 }
 
-/* Indicador Centrado y Elegante para cada Barra */
 .infinite-strip-label {
     display: flex;
     align-items: center;
@@ -82,7 +77,6 @@
     background: linear-gradient(90deg, rgba(251, 146, 60, 0.5), transparent);
 }
 
-/* Contenedor principal de tira continua con soporte de Scroll & Drag táctil */
 .infinite-strip-container {
     width: 100%;
     overflow-x: auto;
@@ -93,8 +87,8 @@
     user-select: none;
     touch-action: pan-x;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 4%, rgba(0, 0, 0, 1) 96%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 4%, rgba(0, 0, 0, 1) 96%, transparent 100%);
 }
@@ -109,7 +103,6 @@
     cursor: grabbing;
 }
 
-/* Track de movimiento continuo 100% CSS (Acelerado por GPU - Sin Lag) */
 .infinite-strip-track {
     display: flex;
     gap: 18px;
@@ -147,7 +140,6 @@
     }
 }
 
-/* Tarjeta interactiva con navegación directa */
 .promo-card {
     width: clamp(260px, 28vw, 330px);
     height: 310px;
@@ -182,7 +174,6 @@
     border-color: rgba(251, 146, 60, 0.4);
 }
 
-/* Contenedor e imagen con alto idéntico y estandarizado */
 .promo-image-box {
     position: relative;
     width: 100%;
@@ -211,7 +202,6 @@
     display: none !important;
 }
 
-/* Contenido de la tarjeta */
 .promo-content {
     padding: 14px 16px;
     display: flex;
@@ -245,10 +235,6 @@
 .promo-meta {
     display: none !important;
 }
-
-/* ==========================================================================
-   SISTEMA DE MODAL (DETALLES FOTOS & PROMOS)
-   ========================================================================== */
 
 .modal-backdrop {
     position: fixed;
@@ -410,15 +396,15 @@
     .events-section {
         padding: 25px 0;
     }
-    
+
     .dual-infinite-wrapper {
         gap: 14px;
     }
-    
+
     .promo-card {
         width: 250px;
     }
-    
+
     .promo-image-box {
         height: 125px;
     }
