@@ -217,117 +217,44 @@ export async function initMenuFilter() {
     }
 
     // Renderizar categorías y productos de coctelería
-    function renderCocktails() {
-        if (!menuContainer) return;
+    // Construir la tarjeta DOM de bebidas normales de una categoría
+    function buildNormalCategoryCard(cat, qRaw, qNorm, forceTitleSuffix = false) {
+        const themeClass = cat.badgeColor ? `theme-${cat.badgeColor}` : 'theme-cocteleria';
+        const iconHtml = getCategoryIcon(cat.badgeColor);
+        const isCatGenericMatch = qRaw !== '' && isGenericMatch(qNorm, cat.category, cat.categoryName);
 
-        const qRaw = searchQuery.trim();
-        const qNorm = normText(qRaw);
-
-        if (qRaw === '' && (currentCategory === 'bottles' || ['whisky', 'brandi', 'mezcal'].includes(currentCategory))) {
-            menuContainer.style.display = 'none';
-            menuContainer.innerHTML = '';
-            return;
+        let cardTitle = cat.categoryName;
+        if (forceTitleSuffix) {
+            cardTitle = `${cat.categoryName} (BEBIDAS)`;
         }
 
-        const categoriesToRender = (currentCategory === 'all' || qRaw !== '')
-            ? menuData
-            : menuData.filter(cat => cat.category === currentCategory);
+        if (cat.hasSubcategories && Array.isArray(cat.subcategories)) {
+            let subcategoryBlocks = [];
+            let categoryTotalItems = 0;
 
-        menuContainer.innerHTML = '';
-        let totalItemsFound = 0;
-
-        categoriesToRender.forEach(cat => {
-            const themeClass = cat.badgeColor ? `theme-${cat.badgeColor}` : 'theme-cocteleria';
-            const iconHtml = getCategoryIcon(cat.badgeColor);
-
-            const isCatGenericMatch = qRaw !== '' && isGenericMatch(qNorm, cat.category, cat.categoryName);
-
-            if (cat.hasSubcategories && Array.isArray(cat.subcategories)) {
-                let subcategoryBlocks = [];
-                let categoryTotalItems = 0;
-
-                cat.subcategories.forEach(sub => {
-                    const itemsList = Array.isArray(sub.items) ? sub.items : [];
-                    const filteredItems = (qRaw === '' || isCatGenericMatch)
-                        ? itemsList
-                        : itemsList.filter(item => {
-                            const combinedText = `${cat.categoryName} ${sub.subName} ${item.name} ${item.description || ''} ${item.tag || ''}`;
-                            return matchSpecificItem(qNorm, combinedText);
-                        });
-
-                    if (filteredItems.length > 0) {
-                        categoryTotalItems += filteredItems.length;
-
-                        const subCol = document.createElement('div');
-                        subCol.className = 'menu-subcat-card';
-
-                        const subBadge = document.createElement('div');
-                        subBadge.className = `subcat-divider-wrapper ${themeClass}`;
-                        subBadge.innerHTML = `
-                            <span class="subcat-line"></span>
-                            <span class="subcat-badge-text">${sub.subName}</span>
-                            <span class="subcat-line"></span>
-                        `;
-                        subCol.appendChild(subBadge);
-
-                        const listContainer = document.createElement('div');
-                        listContainer.className = 'menu-list-container';
-
-                        filteredItems.forEach(item => {
-                            listContainer.appendChild(createItemRow(item));
-                        });
-
-                        subCol.appendChild(listContainer);
-                        subcategoryBlocks.push(subCol);
-                    }
-                });
-
-                if (categoryTotalItems > 0) {
-                    totalItemsFound += categoryTotalItems;
-
-                    const block = document.createElement('div');
-                    block.className = `menu-category-card ${themeClass}`;
-
-                    const header = document.createElement('div');
-                    header.className = 'category-header-banner';
-                    header.innerHTML = `
-                        ${iconHtml}
-                        <h3 class="category-header-title">${cat.categoryName}</h3>
-                    `;
-                    block.appendChild(header);
-
-                    const gridContainer = document.createElement('div');
-                    gridContainer.className = 'menu-subcats-grid';
-                    subcategoryBlocks.forEach(subCol => gridContainer.appendChild(subCol));
-
-                    block.appendChild(gridContainer);
-                    menuContainer.appendChild(block);
-                }
-            } else {
-                const itemsList = Array.isArray(cat.items) ? cat.items : [];
+            cat.subcategories.forEach(sub => {
+                const itemsList = Array.isArray(sub.items) ? sub.items : [];
                 const filteredItems = (qRaw === '' || isCatGenericMatch)
                     ? itemsList
                     : itemsList.filter(item => {
-                        const combinedText = `${cat.categoryName} ${item.name} ${item.description || ''} ${item.tag || ''}`;
+                        const combinedText = `${cat.categoryName} ${sub.subName} ${item.name} ${item.description || ''} ${item.tag || ''}`;
                         return matchSpecificItem(qNorm, combinedText);
                     });
 
                 if (filteredItems.length > 0) {
-                    totalItemsFound += filteredItems.length;
+                    categoryTotalItems += filteredItems.length;
 
-                    const block = document.createElement('div');
-                    block.className = `menu-category-card ${themeClass}`;
+                    const subCol = document.createElement('div');
+                    subCol.className = 'menu-subcat-card';
 
-                    const header = document.createElement('div');
-                    header.className = 'category-header-banner';
-                    header.innerHTML = `
-                        ${iconHtml}
-                        <h3 class="category-header-title">${cat.categoryName}</h3>
+                    const subBadge = document.createElement('div');
+                    subBadge.className = `subcat-divider-wrapper ${themeClass}`;
+                    subBadge.innerHTML = `
+                        <span class="subcat-line"></span>
+                        <span class="subcat-badge-text">${sub.subName}</span>
+                        <span class="subcat-line"></span>
                     `;
-                    block.appendChild(header);
-
-                    const innerCard = document.createElement('div');
-                    innerCard.className = 'menu-subcat-card';
+                    subCol.appendChild(subBadge);
 
                     const listContainer = document.createElement('div');
                     listContainer.className = 'menu-list-container';
@@ -336,34 +263,107 @@ export async function initMenuFilter() {
                         listContainer.appendChild(createItemRow(item));
                     });
 
-                    innerCard.appendChild(listContainer);
-                    block.appendChild(innerCard);
-                    menuContainer.appendChild(block);
+                    subCol.appendChild(listContainer);
+                    subcategoryBlocks.push(subCol);
                 }
+            });
+
+            if (categoryTotalItems > 0) {
+                const block = document.createElement('div');
+                block.className = `menu-category-card ${themeClass} card-slide`;
+
+                const header = document.createElement('div');
+                header.className = 'category-header-banner';
+                header.innerHTML = `
+                    ${iconHtml}
+                    <h3 class="category-header-title">${cardTitle}</h3>
+                `;
+                block.appendChild(header);
+
+                const gridContainer = document.createElement('div');
+                gridContainer.className = 'menu-subcats-grid';
+                subcategoryBlocks.forEach(subCol => gridContainer.appendChild(subCol));
+
+                block.appendChild(gridContainer);
+                return block;
+            }
+        } else {
+            const itemsList = Array.isArray(cat.items) ? cat.items : [];
+            const filteredItems = (qRaw === '' || isCatGenericMatch)
+                ? itemsList
+                : itemsList.filter(item => {
+                    const combinedText = `${cat.categoryName} ${item.name} ${item.description || ''} ${item.tag || ''}`;
+                    return matchSpecificItem(qNorm, combinedText);
+                });
+
+            if (filteredItems.length > 0) {
+                const block = document.createElement('div');
+                block.className = `menu-category-card ${themeClass} card-slide`;
+
+                const header = document.createElement('div');
+                header.className = 'category-header-banner';
+                header.innerHTML = `
+                    ${iconHtml}
+                    <h3 class="category-header-title">${cardTitle}</h3>
+                `;
+                block.appendChild(header);
+
+                const innerCard = document.createElement('div');
+                innerCard.className = 'menu-subcat-card';
+
+                const listContainer = document.createElement('div');
+                listContainer.className = 'menu-list-container single-cat-list';
+
+                filteredItems.forEach(item => {
+                    listContainer.appendChild(createItemRow(item));
+                });
+
+                innerCard.appendChild(listContainer);
+                block.appendChild(innerCard);
+                return block;
+            }
+        }
+        return null;
+    }
+
+    // Construir la tarjeta DOM de botellas de una categoría
+    function buildBottleCategoryCard(cat, qRaw, qNorm, forceTitleSuffix = false) {
+        const themeClass = `theme-${cat.badgeColor || 'cocteleria'}`;
+        const iconHtml = getCategoryIcon(cat.badgeColor);
+        const isCatGenericMatch = qRaw !== '' && isGenericMatch(qNorm, cat.category, cat.categoryName);
+
+        let matchingBrands = [];
+        cat.brands.forEach(brand => {
+            const filteredVariants = (qRaw === '' || isCatGenericMatch)
+                ? brand.variants
+                : brand.variants.filter(v => {
+                    const combinedText = `${cat.categoryName} ${cat.category} ${brand.brandName} ${v.name || ''}`;
+                    return matchSpecificItem(qNorm, combinedText);
+                });
+
+            if (filteredVariants.length > 0) {
+                matchingBrands.push({
+                    brandName: brand.brandName,
+                    variants: filteredVariants
+                });
             }
         });
 
-        if (totalItemsFound > 0) {
-            menuContainer.style.display = 'block';
-        } else {
-            menuContainer.style.display = 'none';
-            menuContainer.innerHTML = '';
-        }
-    }
+        if (matchingBrands.length === 0) return null;
 
-    // Renderizar una tarjeta individual de botellas
-    function renderSingleBottleCard(cat, brandsList) {
-        const themeClass = `theme-${cat.badgeColor || 'cocteleria'}`;
-        const iconHtml = getCategoryIcon(cat.badgeColor);
+        let cardTitle = cat.categoryName;
+        if (forceTitleSuffix) {
+            cardTitle = `BOTELLAS DE ${cat.categoryName}`;
+        }
 
         const card = document.createElement('div');
-        card.className = `menu-category-card bottle-card ${themeClass}`;
+        card.className = `menu-category-card bottle-card ${themeClass} card-slide`;
 
         const header = document.createElement('div');
         header.className = 'category-header-banner';
         header.innerHTML = `
             ${iconHtml}
-            <h3 class="category-header-title">${cat.categoryName}</h3>
+            <h3 class="category-header-title">${cardTitle}</h3>
         `;
         card.appendChild(header);
 
@@ -381,21 +381,26 @@ export async function initMenuFilter() {
         const brandsContainer = document.createElement('div');
         brandsContainer.className = 'bottle-brands-container';
 
-        brandsList.forEach((brand, idx) => {
+        matchingBrands.forEach((brand, idx) => {
             const brandBlock = document.createElement('div');
             brandBlock.className = 'bottle-brand-block';
 
-            const brandTitle = document.createElement('div');
-            brandTitle.className = 'brand-title-header';
-            brandTitle.textContent = brand.brandName;
-            brandBlock.appendChild(brandTitle);
+            const isUnnamedSingleVariant = brand.variants.length === 1 && (!brand.variants[0].name || brand.variants[0].name.trim() === '');
+
+            if (!isUnnamedSingleVariant) {
+                const brandTitle = document.createElement('div');
+                brandTitle.className = 'brand-title-header';
+                brandTitle.textContent = brand.brandName;
+                brandBlock.appendChild(brandTitle);
+            }
 
             brand.variants.forEach(variant => {
                 const row = document.createElement('div');
                 row.className = 'bottle-variant-row';
 
-                const variantSpan = variant.name
-                    ? `<span class="variant-name">${variant.name}</span>`
+                const displayName = isUnnamedSingleVariant ? brand.brandName : variant.name;
+                const variantSpan = displayName
+                    ? `<span class="variant-name">${displayName}</span>`
                     : `<span class="variant-name-empty"></span>`;
 
                 row.innerHTML = `
@@ -411,7 +416,7 @@ export async function initMenuFilter() {
 
             brandsContainer.appendChild(brandBlock);
 
-            if (idx < brandsList.length - 1) {
+            if (idx < matchingBrands.length - 1) {
                 const divider = document.createElement('div');
                 divider.className = 'bottle-dotted-divider';
                 brandsContainer.appendChild(divider);
@@ -419,196 +424,322 @@ export async function initMenuFilter() {
         });
 
         card.appendChild(brandsContainer);
-        bottlesContainer.appendChild(card);
+        return card;
     }
 
-    // Renderizar la sección de Botellas & Copeo
-    function renderBottles() {
-        if (!bottlesContainer) return;
+    // Construir bloque de Licores & Copeo Especial combinados (Vino, Ginebra, Mezcal, Cognac)
+    function buildCombinedSingleBottlesCard(singleCatsData, qRaw, qNorm) {
+        let validCats = [];
 
-        const qRaw = searchQuery.trim();
-        const qNorm = normText(qRaw);
+        singleCatsData.forEach(cat => {
+            let matchingBrands = [];
+            const isCatGenericMatch = qRaw !== '' && isGenericMatch(qNorm, cat.category, cat.categoryName);
 
-        // Si se está buscando algo
-        if (qRaw !== '') {
-            bottlesContainer.style.display = 'flex';
-            bottlesContainer.innerHTML = '';
-            let totalBrandsFound = 0;
-
-            bottlesData.forEach(cat => {
-                let matchingBrands = [];
-                const isCatGenericMatch = isGenericMatch(qNorm, cat.category, cat.categoryName);
-
-                cat.brands.forEach(brand => {
-                    const filteredVariants = brand.variants.filter(v => {
-                        if (isCatGenericMatch) return true;
+            cat.brands.forEach(brand => {
+                const filteredVariants = (qRaw === '' || isCatGenericMatch)
+                    ? brand.variants
+                    : brand.variants.filter(v => {
                         const combinedText = `${cat.categoryName} ${cat.category} ${brand.brandName} ${v.name || ''}`;
                         return matchSpecificItem(qNorm, combinedText);
                     });
 
-                    if (filteredVariants.length > 0) {
-                        matchingBrands.push({
-                            brandName: brand.brandName,
-                            variants: filteredVariants
-                        });
-                    }
-                });
-
-                if (matchingBrands.length > 0) {
-                    totalBrandsFound += matchingBrands.length;
-                    renderSingleBottleCard(cat, matchingBrands);
-                }
-            });
-
-            if (totalBrandsFound > 0) {
-                bottlesContainer.style.display = 'flex';
-            } else {
-                bottlesContainer.style.display = 'none';
-                bottlesContainer.innerHTML = '';
-
-                // Si tampoco se encontraron productos en coctelería, mostrar mensaje estilizado "Sin Resultados"
-                if (menuContainer && menuContainer.style.display === 'none') {
-                    menuContainer.style.display = 'block';
-                    menuContainer.innerHTML = `
-                        <div class="menu-empty-msg" style="text-align:center; padding: 50px 20px; color:#cbd5e1; font-family:var(--font-heading);">
-                            <div style="font-size: 2.8rem; margin-bottom: 14px;">🍸🔍</div>
-                            <h4 style="font-size: 1.3rem; color: #ff005f; margin-bottom: 10px; font-weight:700;">No encontramos resultados para "${searchQuery}"</h4>
-                            <p style="color: #94a3b8; font-size: 0.95rem; max-width: 480px; margin: 0 auto; line-height: 1.6;">
-                                Intenta buscar secciones o productos como <strong>"Tequila"</strong>, <strong>"Alitas"</strong>, <strong>"Azulito"</strong>, <strong>"Don Julio"</strong>, <strong>"Cerveza"</strong> o <strong>"Botellas"</strong>.
-                            </p>
-                        </div>
-                    `;
-                }
-            }
-            return;
-        }
-
-        // Sin búsqueda activa
-        if (['chelas', 'mojitos', 'sin-alcohol', 'snacks'].includes(currentCategory)) {
-            bottlesContainer.style.display = 'none';
-            bottlesContainer.innerHTML = '';
-            return;
-        }
-
-        bottlesContainer.style.display = 'flex';
-        bottlesContainer.innerHTML = '';
-
-        const singleCategories = ['vino', 'ginebra', 'mezcal', 'cognac'];
-
-        if (currentCategory === 'all' || currentCategory === 'bottles') {
-            // Categorías principales (con múltiples marcas/ítems)
-            const mainCategories = bottlesData.filter(cat => !singleCategories.includes(cat.category));
-
-            mainCategories.forEach(cat => {
-                renderSingleBottleCard(cat, cat.brands);
-            });
-
-            // Agrupar categorías de 1 solo ítem (Vino, Ginebra, Mezcal, Cognac) en UN SOLO bloque compacto
-            const singleCatsData = bottlesData.filter(cat => singleCategories.includes(cat.category));
-
-            if (singleCatsData.length > 0) {
-                const combinedCard = document.createElement('div');
-                combinedCard.className = 'menu-category-card bottle-card theme-cocteleria combined-bottles-card';
-
-                const header = document.createElement('div');
-                header.className = 'category-header-banner';
-                header.innerHTML = `
-                    <svg class="category-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 15l-7-9h14l-7 9z"></path>
-                        <path d="M12 15v6"></path>
-                        <path d="M8 21h8"></path>
-                    </svg>
-                    <h3 class="category-header-title">LICORES & COPEO ESPECIAL</h3>
-                `;
-                combinedCard.appendChild(header);
-
-                const colHeaders = document.createElement('div');
-                colHeaders.className = 'bottle-col-headers';
-                colHeaders.innerHTML = `
-                    <span class="col-head-label">MARCA / PRODUCTO</span>
-                    <div class="col-head-prices">
-                        <span class="col-head col-head-copa">COPA</span>
-                        <span class="col-head col-head-botella">BOTELLA</span>
-                    </div>
-                `;
-                combinedCard.appendChild(colHeaders);
-
-                const combinedContainer = document.createElement('div');
-                combinedContainer.className = 'combined-bottle-sections';
-
-                singleCatsData.forEach((cat, idx) => {
-                    const subSection = document.createElement('div');
-                    subSection.className = `bottle-subsection theme-${cat.badgeColor || 'cocteleria'}`;
-
-                    const iconHtml = getCategoryIcon(cat.badgeColor);
-
-                    cat.brands.forEach(brand => {
-                        const subHeader = document.createElement('div');
-                        subHeader.className = 'subsection-header';
-                        subHeader.innerHTML = `
-                            ${iconHtml}
-                            <span class="subsection-title">${cat.categoryName} <span class="subsection-sep">&bull;</span> <span class="subsection-brand">${brand.brandName}</span></span>
-                        `;
-                        subSection.appendChild(subHeader);
-
-                        const brandBlock = document.createElement('div');
-                        brandBlock.className = 'bottle-brand-block';
-
-                        brand.variants.forEach(variant => {
-                            const row = document.createElement('div');
-                            row.className = 'bottle-variant-row';
-                            const variantSpan = variant.name
-                                ? `<span class="variant-name">${variant.name}</span>`
-                                : `<span class="variant-name-empty"></span>`;
-
-                            row.innerHTML = `
-                                <div class="variant-name-box">
-                                    ${variantSpan}
-                                    <span class="variant-dots"></span>
-                                </div>
-                                <span class="price-copa">$${variant.copaPrice.toLocaleString()}</span>
-                                <span class="price-botella">$${variant.botellaPrice.toLocaleString()}</span>
-                            `;
-                            brandBlock.appendChild(row);
-                        });
-
-                        subSection.appendChild(brandBlock);
+                if (filteredVariants.length > 0) {
+                    matchingBrands.push({
+                        brandName: brand.brandName,
+                        variants: filteredVariants
                     });
-
-                    combinedContainer.appendChild(subSection);
-
-                    if (idx < singleCatsData.length - 1) {
-                        const divider = document.createElement('div');
-                        divider.className = 'bottle-dotted-divider';
-                        combinedContainer.appendChild(divider);
-                    }
-                });
-
-                combinedCard.appendChild(combinedContainer);
-                bottlesContainer.appendChild(combinedCard);
-            }
-        } else {
-            // Renderizado normal cuando hay filtro específico
-            const categoriesToRender = bottlesData.filter(cat => cat.category === currentCategory);
-
-            let totalBrandsFound = 0;
-
-            categoriesToRender.forEach(cat => {
-                renderSingleBottleCard(cat, cat.brands);
-                totalBrandsFound += cat.brands.length;
+                }
             });
 
-            if (totalBrandsFound === 0) {
-                bottlesContainer.style.display = 'none';
-                bottlesContainer.innerHTML = '';
+            if (matchingBrands.length > 0) {
+                validCats.push({
+                    cat: cat,
+                    matchingBrands: matchingBrands
+                });
             }
-        }
+        });
+
+        if (validCats.length === 0) return null;
+
+        const combinedCard = document.createElement('div');
+        combinedCard.className = 'menu-category-card bottle-card theme-cocteleria combined-bottles-card card-slide';
+
+        const header = document.createElement('div');
+        header.className = 'category-header-banner';
+        header.innerHTML = `
+            <svg class="category-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15l-7-9h14l-7 9z"></path>
+                <path d="M12 15v6"></path>
+                <path d="M8 21h8"></path>
+            </svg>
+            <h3 class="category-header-title">LICORES & COPEO ESPECIAL</h3>
+        `;
+        combinedCard.appendChild(header);
+
+        const colHeaders = document.createElement('div');
+        colHeaders.className = 'bottle-col-headers';
+        colHeaders.innerHTML = `
+            <span class="col-head-label">MARCA / PRODUCTO</span>
+            <div class="col-head-prices">
+                <span class="col-head col-head-copa">COPA</span>
+                <span class="col-head col-head-botella">BOTELLA</span>
+            </div>
+        `;
+        combinedCard.appendChild(colHeaders);
+
+        const combinedContainer = document.createElement('div');
+        combinedContainer.className = 'combined-bottle-sections';
+
+        validCats.forEach((itemObj, idx) => {
+            const cat = itemObj.cat;
+            const matchingBrands = itemObj.matchingBrands;
+
+            const subSection = document.createElement('div');
+            subSection.className = `bottle-subsection theme-${cat.badgeColor || 'cocteleria'}`;
+
+            const iconHtml = getCategoryIcon(cat.badgeColor);
+
+            matchingBrands.forEach(brand => {
+                const isUnnamedSingleVariant = brand.variants.length === 1 && (!brand.variants[0].name || brand.variants[0].name.trim() === '');
+
+                if (!isUnnamedSingleVariant) {
+                    const subHeader = document.createElement('div');
+                    subHeader.className = 'subsection-header';
+                    subHeader.innerHTML = `
+                        ${iconHtml}
+                        <span class="subsection-title">${cat.categoryName} <span class="subsection-sep">&bull;</span> <span class="subsection-brand">${brand.brandName}</span></span>
+                    `;
+                    subSection.appendChild(subHeader);
+                }
+
+                const brandBlock = document.createElement('div');
+                brandBlock.className = 'bottle-brand-block';
+
+                brand.variants.forEach(variant => {
+                    const row = document.createElement('div');
+                    row.className = 'bottle-variant-row';
+
+                    const displayName = isUnnamedSingleVariant ? `${cat.categoryName} - ${brand.brandName}` : variant.name;
+                    const variantSpan = displayName
+                        ? `<span class="variant-name">${displayName}</span>`
+                        : `<span class="variant-name-empty"></span>`;
+
+                    row.innerHTML = `
+                        <div class="variant-name-box">
+                            ${variantSpan}
+                            <span class="variant-dots"></span>
+                        </div>
+                        <span class="price-copa">$${variant.copaPrice.toLocaleString()}</span>
+                        <span class="price-botella">$${variant.botellaPrice.toLocaleString()}</span>
+                    `;
+                    brandBlock.appendChild(row);
+                });
+
+                subSection.appendChild(brandBlock);
+            });
+
+            combinedContainer.appendChild(subSection);
+
+            if (idx < validCats.length - 1) {
+                const divider = document.createElement('div');
+                divider.className = 'bottle-dotted-divider';
+                combinedContainer.appendChild(divider);
+            }
+        });
+
+        combinedCard.appendChild(combinedContainer);
+        return combinedCard;
     }
 
-    // Actualizar pantalla con filtros activos
+    // Renderizar la estructura unificada del Menú (Tarjetas lado a lado y deslizables en móvil)
     function updateDisplay() {
-        renderCocktails();
-        renderBottles();
+        if (!menuContainer) return;
+
+        if (bottlesContainer) {
+            bottlesContainer.style.display = 'none';
+            bottlesContainer.innerHTML = '';
+        }
+
+        const qRaw = searchQuery.trim();
+        const qNorm = normText(qRaw);
+
+        menuContainer.innerHTML = '';
+        menuContainer.style.display = 'flex';
+        let totalBlocksCreated = 0;
+
+        const singleBottleCatKeys = ['vino', 'ginebra', 'mezcal', 'cognac'];
+
+        // Determinar categorías a procesar
+        let categoryOrder = [];
+
+        if (currentCategory === 'all') {
+            categoryOrder = [
+                'chelas',
+                'tequila',
+                'vodka',
+                'mojitos',
+                'cocteleria',
+                'ron',
+                'brandi',
+                'whisky',
+                'sin-alcohol',
+                'snacks',
+                'licores-especiales'
+            ];
+        } else if (currentCategory === 'bottles') {
+            categoryOrder = [
+                'vodka',
+                'ron',
+                'brandi',
+                'tequila',
+                'whisky',
+                'licores-especiales'
+            ];
+        } else {
+            categoryOrder = [currentCategory];
+        }
+
+        categoryOrder.forEach(catKey => {
+            if (catKey === 'licores-especiales') {
+                const singleCatsData = bottlesData.filter(c => singleBottleCatKeys.includes(c.category));
+                const combinedEl = buildCombinedSingleBottlesCard(singleCatsData, qRaw, qNorm);
+
+                if (combinedEl) {
+                    totalBlocksCreated++;
+                    const duoWrapper = document.createElement('div');
+                    duoWrapper.className = 'category-duo-wrapper';
+
+                    const track = document.createElement('div');
+                    track.className = 'cards-slider-track single-card';
+                    track.appendChild(combinedEl);
+
+                    duoWrapper.appendChild(track);
+                    menuContainer.appendChild(duoWrapper);
+                }
+                return;
+            }
+
+            const normalCat = menuData.find(c => c.category === catKey);
+            const bottleCat = bottlesData.find(c => c.category === catKey);
+
+            // Si hay búsqueda activa y el filtro no es "bottles", busca en normal
+            const normalEl = normalCat ? buildNormalCategoryCard(normalCat, qRaw, qNorm, !!(normalCat && bottleCat)) : null;
+            // Si el filtro no es exclusivo de bebidas sin botella (o hay búsqueda activa)
+            const bottleEl = bottleCat ? buildBottleCategoryCard(bottleCat, qRaw, qNorm, !!(normalCat && bottleCat)) : null;
+
+            // Si ambos existen (ej. Tequila, Vodka) o al menos uno existe
+            if (normalEl || bottleEl) {
+                totalBlocksCreated++;
+                const duoWrapper = document.createElement('div');
+                duoWrapper.className = 'category-duo-wrapper';
+
+                const track = document.createElement('div');
+
+                if (normalEl && bottleEl) {
+                    track.className = 'cards-slider-track duo-cards';
+                    track.appendChild(normalEl);
+                    track.appendChild(bottleEl);
+
+                    // Flecha lateral sutil en el costado
+                    const sideArrow = document.createElement('button');
+                    sideArrow.className = 'card-side-arrow next';
+                    sideArrow.setAttribute('aria-label', 'Siguiente tarjeta');
+                    sideArrow.innerHTML = `
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    `;
+
+                    // Puntitos indicadores debajo de la tarjeta
+                    const dotsContainer = document.createElement('div');
+                    dotsContainer.className = 'card-pagination-dots';
+                    dotsContainer.innerHTML = `
+                        <span class="page-dot active" data-index="0" title="Ver Bebidas Normales"></span>
+                        <span class="page-dot" data-index="1" title="Ver Botellas"></span>
+                    `;
+
+                    duoWrapper.appendChild(track);
+                    duoWrapper.appendChild(sideArrow);
+                    duoWrapper.appendChild(dotsContainer);
+
+                    const dots = dotsContainer.querySelectorAll('.page-dot');
+
+                    function updateNavState() {
+                        const maxScroll = track.scrollWidth - track.clientWidth;
+                        if (maxScroll <= 0) return;
+                        const isSecondCard = track.scrollLeft > maxScroll / 2;
+
+                        dots.forEach((dot, idx) => {
+                            if ((idx === 0 && !isSecondCard) || (idx === 1 && isSecondCard)) {
+                                dot.classList.add('active');
+                            } else {
+                                dot.classList.remove('active');
+                            }
+                        });
+
+                        if (isSecondCard) {
+                            sideArrow.classList.add('prev');
+                            sideArrow.setAttribute('aria-label', 'Tarjeta anterior');
+                            sideArrow.innerHTML = `
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            `;
+                        } else {
+                            sideArrow.classList.remove('prev');
+                            sideArrow.setAttribute('aria-label', 'Siguiente tarjeta');
+                            sideArrow.innerHTML = `
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            `;
+                        }
+                    }
+
+                    track.addEventListener('scroll', updateNavState, { passive: true });
+
+                    sideArrow.addEventListener('click', () => {
+                        const maxScroll = track.scrollWidth - track.clientWidth;
+                        const isSecondCard = track.scrollLeft > maxScroll / 2;
+                        if (isSecondCard) {
+                            track.scrollTo({ left: 0, behavior: 'smooth' });
+                        } else {
+                            track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+                        }
+                    });
+
+                    dots.forEach((dot, idx) => {
+                        dot.addEventListener('click', () => {
+                            const targetLeft = idx === 0 ? 0 : track.scrollWidth;
+                            track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+                        });
+                    });
+                } else if (normalEl) {
+                    track.className = 'cards-slider-track single-card';
+                    track.appendChild(normalEl);
+                    duoWrapper.appendChild(track);
+                } else if (bottleEl) {
+                    track.className = 'cards-slider-track single-card';
+                    track.appendChild(bottleEl);
+                    duoWrapper.appendChild(track);
+                }
+
+                menuContainer.appendChild(duoWrapper);
+            }
+        });
+
+        if (totalBlocksCreated === 0) {
+            menuContainer.style.display = 'block';
+            menuContainer.innerHTML = `
+                <div class="menu-empty-msg" style="text-align:center; padding: 50px 20px; color:#cbd5e1; font-family:var(--font-heading);">
+                    <div style="font-size: 2.8rem; margin-bottom: 14px;">🍸🔍</div>
+                    <h4 style="font-size: 1.3rem; color: #ff005f; margin-bottom: 10px; font-weight:700;">No encontramos resultados para "${searchQuery}"</h4>
+                    <p style="color: #94a3b8; font-size: 0.95rem; max-width: 480px; margin: 0 auto; line-height: 1.6;">
+                        Intenta buscar secciones o productos como <strong>"Tequila"</strong>, <strong>"Alitas"</strong>, <strong>"Azulito"</strong>, <strong>"Don Julio"</strong>, <strong>"Cerveza"</strong> o <strong>"Botellas"</strong>.
+                    </p>
+                </div>
+            `;
+        }
     }
 
     // Manejo de pestañas de filtrado de categoría
@@ -669,4 +800,5 @@ export async function initMenuFilter() {
     // Inicializar renderizado
     updateDisplay();
 }
+
 
