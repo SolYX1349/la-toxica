@@ -10,7 +10,7 @@
           "subName": "BEBIDAS HELADAS",
           "items": [
             { "name": "AGUA MINERAL", "price": 40, "tag": "cold" },
-            { "name": "BOTELLA DE AGUA", "price": 40, "tag": "cold" },
+            { "name": "BOTELLA DE AGUA", "price": 20, "tag": "cold" },
             { "name": "REFRESCO", "price": 40, "tag": "cold" },
             { "name": "REFRESCO (MEZCLADOR)", "price": 40, "tag": "cold" },
             { "name": "REFRESCO FAMILIAR", "price": 80, "tag": "cold" },

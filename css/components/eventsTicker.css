@@ -79,14 +79,13 @@
 
 .infinite-strip-container {
     width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: hidden;
     position: relative;
     padding: 6px 0;
     cursor: grab;
     user-select: none;
-    touch-action: pan-x;
-    -webkit-overflow-scrolling: touch;
+    -webkit-user-select: none;
+    touch-action: pan-y;
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 4%, rgba(0, 0, 0, 1) 96%, transparent 100%);
@@ -99,7 +98,8 @@
     width: 0;
 }
 
-.infinite-strip-container:active {
+.infinite-strip-container:active,
+.infinite-strip-container.is-dragging {
     cursor: grabbing;
 }
 
@@ -108,36 +108,13 @@
     gap: 18px;
     width: max-content;
     will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
 }
 
-.direction-left {
-    animation: infiniteScrollLeft 75s linear infinite;
-}
-
-.direction-right {
-    animation: infiniteScrollRight 75s linear infinite;
-}
-
-.infinite-strip-container:hover .infinite-strip-track {
-    animation-play-state: paused;
-}
-
-@keyframes infiniteScrollLeft {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
-}
-
-@keyframes infiniteScrollRight {
-    0% {
-        transform: translateX(-50%);
-    }
-    100% {
-        transform: translateX(0);
-    }
+.infinite-strip-container.is-dragging .promo-card {
+    cursor: grabbing !important;
 }
 
 .promo-card {
@@ -153,6 +130,8 @@
     box-shadow: none;
     cursor: grab;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -192,6 +171,10 @@
     display: block;
     transform: none !important;
     transition: none;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .promo-card:hover .promo-image-box img {
